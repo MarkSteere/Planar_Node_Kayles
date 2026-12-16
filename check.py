@@ -668,7 +668,7 @@ def samples():
             positions.append(move(adj, full, len(arcs)))  # Take d.
             expected.append(8)
         if size == 328:
-            # Figure 1. Take e3, then vertex 4 of the reply path at 3.
+            # Figure 2. Take e3, then vertex 4 of the reply path at 3.
             early = move(adj, full, 2)
             restored = move(adj, early, offsets[reply[3]] + 3)
             assert (early.bit_count(), restored.bit_count()) == (178, 174)
