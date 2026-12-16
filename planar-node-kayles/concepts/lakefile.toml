@@ -1,0 +1,31 @@
+name = "Lax366914"
+defaultTargets = ["Lax366914"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[require]]
+name = "Lax68"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "f179bc81671b353be657432784d7dee68486b0bd"
+subDir = "planar-graph-classes-v4-33/concepts"
+
+[[require]]
+name = "Lax434930"
+git = "https://github.com/EdouardBonnet/classical-complexity"
+rev = "0c0840319318215fd7b36a9a822b81ce55cf6941"
+subDir = "concepts"
+
+[[require]]
+name = "Lax783278"
+git = "https://github.com/EdouardBonnet/arc-kayles"
+rev = "69f52e4edbc03ab31c63f2252c11b8edafb0b338"
+subDir = "concepts"
+
+[[lean_lib]]
+name = "Lax366914"
