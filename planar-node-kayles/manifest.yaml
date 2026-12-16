@@ -27,3 +27,6 @@ bibEntries:
       pages = {393--401},
       doi = {10.1145/322186.322201}
     }
+issue:
+  repositoryId: 1320232165
+  number: 260
