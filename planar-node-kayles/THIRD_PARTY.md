@@ -15,3 +15,9 @@ The draft removes the entire EdgeGeometry.lean excerpt and the unused
 declarations contractMap_self, contractMap_surjective,
 isOpen_separatedPlacement, drawing_eventually_separated and
 planar_of_vertex_split. The remaining geometric proof bodies are unchanged.
+
+The readout in DFS.lean adapts the two-pop construction in Membership.lean
+from *Arc Kayles is PSPACE-complete* by Édouard Bonnet and gpt-6-astra
+(Lax 783278, Apache 2.0).
+The code generalizes that construction to a game-independent evaluator.
+[Original module](https://github.com/EdouardBonnet/arc-kayles/blob/69f52e4edbc03ab31c63f2252c11b8edafb0b338/proofs/Lax783278Proofs/Membership.lean)
