@@ -2,22 +2,22 @@ import Lax512824Proofs.GeoRoles.PrinterList
 import Lax512824Proofs.GeoRoles.Ranks
 
 /-!
-Additions from Claude's review of Checkpoint 7 (17 December 2026).  For review and for use.
-Every declaration in this file is proved.  It needs the standalone library of Checkpoint 6 with
-the three Printer modules of Checkpoint 7.
+Comparison lemmas for the ordering rules of the printer, contributed by Claude.
+The test form of a rule says that a Boolean test of the printer agrees with the base order.
+The explicit form states the rule by rows, columns and parities, or by ranks of the four ends.
 
-Part 1 compares the order statements of ReviewList.lean with the statements of
-ReviewP_Additions.lean.  R0 to R3 are equivalent form by form, for every order.
+Part 1 compares the test form of the order statements R0 to R3 with their explicit form.
+R0 to R3 are equivalent form by form, for every order.
 
-Part 2 shows that R0 and S1 of ReviewList.lean follow from R1, R2 and R3 of ReviewList.lean.
-The theorems astra_R0 and astra_S1 have the types of ReviewList.lean at one matrix.
+Part 2 shows that R0 and S1 in the test form follow from R1, R2 and R3 in the test form.
+The theorems astra_R0 and astra_S1 state R0 and S1 in the test form at one matrix.
 -/
 namespace Lax512824Proofs.GeoRoles.PrinterCompare
 open Lax512824Proofs.GeoRoles Lax512824Proofs.GeoRoles.DrawingReview
 
 /-! ## Part 1.  The two forms -/
 
-/-- The earlier and the later end of a return, as in ReviewP_Additions.lean. -/
+/-- The earlier and the later end of a return, stated by the parity of the column. -/
 def lowEnd (o : Occ) : Base := if o.col % 2 = 1 then .marker o else .pick o
 def highEnd (o : Occ) : Base := if o.col % 2 = 1 then .pick o else .marker o
 
@@ -29,7 +29,7 @@ theorem high_eq (o : Occ) : Printer.high o = highEnd o := by
   unfold Printer.high highEnd Printer.positive
   by_cases h : o.col % 2 = 1 <;> simp [h]
 
-/-- R0.  The form of ReviewList.lean and the form of ReviewP_Additions.lean. -/
+/-- R0.  The test form and the explicit form. -/
 theorem r0 (r : Order) (o : Occ) :
     (Printer.forward o = increasing r o) ↔ (increasing r o = true ↔ o.col % 2 = 0) := by
   unfold Printer.forward
@@ -73,7 +73,7 @@ theorem r3 (r : Order) (o t : Occ) :
   rw [markerFirst_iff]
   exact Iff.comm
 
-/-- R1 to R3 of ReviewP_Additions.lean at one matrix. -/
+/-- R1 to R3 in the explicit form at one matrix. -/
 def MineR1 (f : Matrix) : Prop := ∀ o ∈ f.occurrences, ∀ t ∈ f.occurrences,
   (f.order.idxOf (.pick o) < f.order.idxOf (.pick t) ↔
     o.row < t.row ∨ (o.row = t.row ∧ o.col < t.col))
@@ -87,7 +87,7 @@ def MineR3 (f : Matrix) : Prop := ∀ o ∈ f.occurrences, ∀ t ∈ f.occurrenc
     (o.col % 2 = 1 ∧ t.col % 2 = 1 ∧ (o.col < t.col ∨ (o.col = t.col ∧ o.row < t.row))) ∨
     (o.col % 2 = 0 ∧ t.col % 2 = 0 ∧ (t.col < o.col ∨ (o.col = t.col ∧ t.row < o.row))))
 
-/-- R1 to R3 of ReviewList.lean at one matrix. -/
+/-- R1 to R3 in the test form at one matrix. -/
 def AstraR1 (f : Matrix) : Prop := ∀ o ∈ f.occurrences, ∀ t ∈ f.occurrences,
   (Printer.rowFirst o t = true ↔ f.order.idxOf (.pick o) < f.order.idxOf (.pick t))
 
@@ -185,7 +185,7 @@ theorem ranks_of_R2 (f : Matrix) (R2 : MineR2 f) {o : Occ} (ho : o ∈ f.occurre
     simp only [p, ↓reduceIte, decide_eq_true_eq]
     omega
 
-/-- S1 of ReviewP_Additions.lean at one matrix, from R2. -/
+/-- S1 in the explicit form at one matrix, from R2. -/
 theorem mineS1_of_R2 (f : Matrix) (R2 : MineR2 f) :
     ∀ v ∈ f.occurrences, ∀ h ∈ f.occurrences,
       (crosses f.order v h = true ↔
@@ -198,13 +198,13 @@ theorem mineS1_of_R2 (f : Matrix) (R2 : MineR2 f) :
   unfold crosses
   rw [decide_eq_true_iff, lv, rv, lh, rh]
 
-/-- R0 of ReviewList.lean at one matrix, from R2 of ReviewList.lean at that matrix. -/
+/-- R0 in the test form at one matrix, from R2 in the test form at that matrix. -/
 theorem astra_R0 (f : Matrix) (R2 : AstraR2 f) :
     ∀ o ∈ f.occurrences, Printer.forward o = increasing f.order o := by
   intro o ho
   exact (r0 f.order o).mpr (ranks_of_R2 f ((mineR2_iff f).mp R2) ho).2.2
 
-/-- S1 of ReviewList.lean at one matrix, from R1, R2 and R3 of ReviewList.lean at that matrix. -/
+/-- S1 in the test form at one matrix, from R1, R2 and R3 in the test form at that matrix. -/
 theorem astra_S1 (f : Matrix) (R1 : AstraR1 f) (R2 : AstraR2 f) (R3 : AstraR3 f) :
     ∀ v ∈ f.occurrences, ∀ h ∈ f.occurrences, Printer.crossing v h = crosses f.order v h := by
   intro v hv h hh

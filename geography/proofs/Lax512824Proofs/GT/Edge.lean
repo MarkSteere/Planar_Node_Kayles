@@ -3,7 +3,7 @@ import Lax512824Proofs.GT.EdgeFields
 import Lax512824Proofs.GT.EdgeMerge
 
 /-! The symbolic adjacency predicates on base roles evaluate to the
-approved tests. Only fork and merge need a bound on the variable index. -/
+tests of the list specification. Only fork and merge need a bound on the variable index. -/
 namespace Lax512824Proofs.GeoStream
 open Lax512824Proofs.GeoRoles Lax434930Proofs.InclusionAux.TimeHelpers.Streaming
 

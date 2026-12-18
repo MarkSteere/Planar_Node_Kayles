@@ -1,6 +1,6 @@
 import Lax512824Proofs.GeoRoles.Plane
 
-/-! Role game from ReviewW, with clause and variable definitions contributed by Claude. -/
+/-! The role game, with clause and variable definitions contributed by Claude. -/
 
 namespace Lax512824Proofs.GeoRoles.WinnerReview
 open Lax512824Proofs.GeoRoles.DrawingReview

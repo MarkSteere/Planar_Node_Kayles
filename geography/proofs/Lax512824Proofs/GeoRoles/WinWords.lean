@@ -3,8 +3,8 @@ import Lax512824Proofs.GeoRoles.SignedTruth
 import Lax512824Proofs.GeoRoles.SourceCheck
 import Lax512824Proofs.GeoRoles.WinVar
 
-/-! The signed formula player has already placed the starting mark.
-On a malformed input the mover instead wins by taking the single arc. -/
+/-! The player who marks the start wins exactly when the signed formula is true.
+On malformed input the next player wins by taking the only arc. -/
 namespace Lax512824Proofs.GeoRoles.WinnerReview
 open Lax512824Proofs.GeoRoles.DrawingReview
 open Lax512824.Geography

@@ -61,8 +61,8 @@ private theorem to_fork (f : Matrix) {c : Box} (hc : c ∈ f.diagram.boxes)
     only_step f (center_arcs f hc)]
   cases l <;> simp [atFork, entry, xr, fresh]
 
-/-- Lemma 3. Wrong turns and detours lose immediately. The same player
-moves at the two successive midpoints of an uninterrupted return. -/
+/-- After a wrong turn or a detour, the opponent can win in one move.
+On an uninterrupted return the same player moves at both midpoints flanking the box. -/
 theorem lemma3 : ∀ (f : Matrix) (c : Box), c ∈ f.diagram.boxes →
   ∀ (l : Leg) (u v : Site) (s : List Role),
   (u, .box c (entry l)) ∈ f.diagram.links →

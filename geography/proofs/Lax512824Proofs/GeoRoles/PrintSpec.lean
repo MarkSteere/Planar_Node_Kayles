@@ -1,6 +1,6 @@
 import Lax512824Proofs.GeoRoles.PrinterList
 
-/-! The two reference definitions from ReviewList, plus the base case split. -/
+/-! `rankPorts` and `byRole` are the reference lists. `variableBase` identifies variable vertices. -/
 namespace Lax512824Proofs.GeoRoles.PrinterProof
 
 def rankPorts (f : Matrix) (o : Occ) (horizontal : Bool) : List Passage :=

@@ -40,8 +40,8 @@ def Diagram.arcs (g : Diagram) : List (Role × Role) :=
   g.boxes.flatMap boxEdges ++
   g.links.flatMap gapEdges
 
-/-- Natural-number labels for file export. A missing endpoint would receive
-index vs.length. The driver explicitly rejects such a record. -/
+/-- Each arc becomes a pair of indices in the role list. A missing endpoint would
+receive index `vs.length`. The theorem `numbered_in_range` rules this out for `build w`. -/
 def Diagram.numbered (g : Diagram) : List (Nat × Nat) :=
   let vs := g.roles
   g.arcs.map fun (a,b) => (vs.idxOf a, vs.idxOf b)

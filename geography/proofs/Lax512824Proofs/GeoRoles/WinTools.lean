@@ -5,8 +5,8 @@ import Lax512824Proofs.GeoRoles.WinDefs
 namespace Lax512824Proofs.GeoRoles.WinnerReview
 open Lax512824Proofs.GeoRoles.DrawingReview
 
-/-- Every arc ends at a listed role.  True for `f.diagram` and `build w` by arc_endpoints.
-Without it the tools below are false:  see `bare` at the end of this part. -/
+/-- Every arc ends at a listed role. See `Matrix.arc_ends` for `f.diagram` and `arc_endpoints` for `build w`.
+Without it (T2) below fails:  take a diagram with one arc and no listed role. -/
 def Closed (g : Diagram) : Prop := ∀ e ∈ g.arcs, e.2 ∈ g.roles
 
 /-- The number of listed roles without a mark. -/

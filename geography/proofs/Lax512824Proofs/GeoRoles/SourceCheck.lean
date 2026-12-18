@@ -1,8 +1,8 @@
 import Lax512824Proofs.GeoRoles.Drawing
 import Lax783278Proofs.ByskovPolynomial
 
-/- The source side is kept outside the checkpoint package.
-The interface check uses the existing predicate on arbitrary binary words. -/
+/- The parser accepts exactly the words satisfying `signedHeader`,
+defined in Lax783278Proofs.ByskovPolynomial. -/
 namespace Lax512824Proofs.GeoRoles
 
 open Lax783278Proofs Byskov

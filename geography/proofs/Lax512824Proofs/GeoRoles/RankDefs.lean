@@ -3,10 +3,10 @@ import Lax512824Proofs.GeoRoles.Degree
 import Lax512824Proofs.GeoRoles.Numbering
 import Lax512824Proofs.GeoRoles.Colors
 
-/-! Rank, leg and chord notation from the reviewed drawing statements. -/
+/-! Rank, leg and chord notation for the drawing statements. -/
 namespace Lax512824Proofs.GeoRoles.DrawingReview
 
-/- (c) The order on one leg. In either direction the pick comes first
+/- The order on one leg. In either direction the pick comes first
 on the return. For a decreasing return the vertical leg comes first. -/
 inductive Leg where
   | horizontal
@@ -63,7 +63,7 @@ def onLeg (r : Order) (o : Occ) (l : Leg) (p : Point) : Prop :=
 
 def grid (p : Point) : Prop := p.1 % 4 = 0 ∧ p.2 % 4 = 0
 
-/- (d) Chords. Normalize the two ranks so that arc direction does not
+/- Chords. Normalize the two ranks so that arc direction does not
 affect interval comparisons. The reversed false branch makes its first
 vertex the one with the larger rank. -/
 def low (r : Order) (e : Base × Base) : Nat := min (r.idxOf e.1) (r.idxOf e.2)

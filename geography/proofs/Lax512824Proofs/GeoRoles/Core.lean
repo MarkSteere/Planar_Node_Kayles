@@ -1,7 +1,7 @@
 import Init
 
 /-!
-The base graph C₀ of Plan 2.1. A row is a clause. Column 4i through 4i+3
+The base graph. A row is a clause. Column 4i through 4i+3
 mean ¬xᵢ, xᵢ, ¬yᵢ, yᵢ in that order. All subscripts here start at zero.
 The incidence matrix is the only data consumed by the construction.
 -/

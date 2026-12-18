@@ -2,7 +2,7 @@ import Lax512824Proofs.GeoRoles.Drawing
 import Lax512824.Geography
 
 /-! Convert the numbered role graph to the existing Geography type.
-This module imports the game definition only. Its start is the first role. -/
+The first role in the list is the designated start. -/
 namespace Lax512824Proofs.GeoRoles
 
 private theorem base_nonempty (f : Matrix) : 0 < f.order.length := by

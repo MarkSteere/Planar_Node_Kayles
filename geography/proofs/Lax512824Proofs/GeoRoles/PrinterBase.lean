@@ -1,7 +1,7 @@
 import Lax512824Proofs.GeoRoles.Graph
 
 /-!
-Private printer review. Enumerate base vertices with counter loops.
+List specification of the base graph. Enumerate base vertices with counter loops.
 The tests below are intended for listed roles. In particular a listed
 skip, bridge, empty clause or delay already certifies its own existence.
 -/

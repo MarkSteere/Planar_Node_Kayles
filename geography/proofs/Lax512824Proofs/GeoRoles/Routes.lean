@@ -14,7 +14,7 @@ structure Box where
   horiz : Occ
   deriving DecidableEq, Repr
 
-/-- The nine vertices of Figure 3 of Plan 2.1, before reflections. -/
+/-- The nine vertices of a box, before reflections. -/
 inductive Part where
   | a | b | m | z | d | g | h | p | q
   deriving DecidableEq, Repr

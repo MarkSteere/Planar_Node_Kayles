@@ -1,8 +1,8 @@
 import Lax512824Proofs.GeoRoles.PrintSelectListed
 import Lax512824Proofs.GeoRoles.PrintSelectOrder
 
-/-! An outgoing base arc of a pick skips to the next occupied column.
-The return from the same pick is a gap, hence outside the base test. -/
+/-! A base arc from a pick leads to the skip vertex for the next occupied column.
+The return from that pick begins with a gap, so its first arc lies outside the base graph. -/
 namespace Lax512824Proofs.GeoRoles.PrinterProof
 open Lax512824Proofs.GeoRoles.Printer Lax512824Proofs.GeoRoles.WinnerReview
 

@@ -1,7 +1,7 @@
 import Lax434930Proofs.InclusionAux.TimeHelpers.BoundedCode
 
 /-!
-Checkpoint 9. A closed streaming program for the Checkpoint 8 printer.
+A closed streaming program that computes the word specified by `GeoRoles.Printer.word`.
 The only input of the running program is a word. The functions here build
 one finite Code tree. A continuation describes what to emit for a visited
 item, with the variables of its caller renamed past the new counters.

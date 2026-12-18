@@ -2,7 +2,7 @@ import Lax512824Proofs.Program
 import Lax512824Proofs.GeoRoles.PrintFinal
 
 /-! Interfaces for the closed printer. Fields specify only the data actually read.
-The two parts and the continuation law follow Claude's Checkpoint 9 review. -/
+The two parts and the continuation law were suggested by Claude. -/
 namespace Lax512824Proofs.GeoStream
 open Lax512824Proofs.GeoRoles Lax434930Proofs.InclusionAux.TimeHelpers.Streaming
 variable {I J : Type}
