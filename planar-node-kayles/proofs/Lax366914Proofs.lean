@@ -91,3 +91,4 @@ import Lax366914Proofs.OneExitPlane
 import Lax366914Proofs.OneExitSlots
 import Lax366914Proofs.OneExitTransform
 import Lax366914Proofs.OneExitWinner
+import Lax366914Proofs.GeographyPremise

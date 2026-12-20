@@ -7,14 +7,15 @@ authors:
   - name: "Mark Steere"
     github: MarkSteere
   - name: "GPT-6.3 Astra"
+  - name: "Claude Fable 5.2"
 bibEntries:
   - |
     @misc{steere2026,
       author = {Mark Steere},
       title = {A reduction from directed Geography to planar Node Kayles},
       year = {2026},
-      note = {Release v1.0, 15 December 2026},
-      url = {https://github.com/MarkSteere/Planar_Node_Kayles/releases/tag/v1.0}
+      note = {Release v1.5, 16 December 2026},
+      url = {https://github.com/MarkSteere/Planar_Node_Kayles/releases/tag/v1.5}
     }
   - |
     @article{lichtenstein1980,
